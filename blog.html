@@ -65,7 +65,6 @@
     </script>
 
     <!-- Google Analytics 4 -->
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-V5WXJKCJCR"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -75,11 +74,9 @@
 
     <!-- Microsoft Clarity -->
     <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){
+      (function(c,a){
           c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "xpft2k4udn");
+      })(window, "clarity");
     </script>
 
     <!-- Meta Pixel -->
@@ -88,14 +85,33 @@
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
+    n.queue=[]}(window, document,'script');
+    n.disablePushState=true; // as trocas de página são contadas em src/lib/track.ts, uma vez só
     fbq('init', '4619072328378345');
     fbq('track', 'PageView');
     </script>
-    <script type="module" crossorigin="" src="/assets/index-1L42Cjkg.js"></script>
+    <!-- Os scripts de medição só carregam depois que a página aparece (ou no primeiro toque).
+         Os eventos ficam na fila dos trechos acima e são enviados quando carregam. -->
+    <script>
+    (function () {
+      var feito = false, sinais = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      function carregar() {
+        if (feito) return;
+        feito = true;
+        ['https://www.googletagmanager.com/gtag/js?id=G-V5WXJKCJCR',
+         'https://www.clarity.ms/tag/xpft2k4udn',
+         'https://connect.facebook.net/en_US/fbevents.js'].forEach(function (src) {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = src;
+          document.head.appendChild(s);
+        });
+      }
+      sinais.forEach(function (e) { window.addEventListener(e, carregar, { once: true, passive: true }); });
+      window.addEventListener('load', function () { setTimeout(carregar, 2500); });
+    })();
+    </script>
+    <script type="module" crossorigin="" src="/assets/index-DwWtFdZf.js"></script>
     <link rel="stylesheet" crossorigin="" href="/assets/index-DnyyXKjn.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Blog de Raquel Cravo Fotografia","description":"Blog da fotógrafa Raquel Cravo, de São Mateus - ES: ideias e orientações para ensaio corporativo, gestante, família, casal, feminino e formatura.","url":"https://raquelcravofotografia.com.br/blog","blogPost":[{"@type":"BlogPosting","headline":"E se você estiver perdendo contratos porque a sua foto é de IA?","url":"https://raquelcravofotografia.com.br/blog/foto-de-ia-perfil-profissional","datePublished":"2026-12-12"},{"@type":"BlogPosting","headline":"Como se preparar para o ensaio corporativo e sair com fotos que representam você","url":"https://raquelcravofotografia.com.br/blog/como-se-preparar-ensaio-corporativo","datePublished":"2026-12-12"},{"@type":"BlogPosting","headline":"Fotos de produto: o seu cliente precisa ver o que vai receber","url":"https://raquelcravofotografia.com.br/blog/fotos-de-produto-para-o-seu-negocio","datePublished":"2026-12-12"},{"@type":"BlogPosting","headline":"O que vestir no ensaio gestante para se sentir bonita de verdade","url":"https://raquelcravofotografia.com.br/blog/o-que-vestir-no-ensaio-gestante","datePublished":"2026-12-12"},{"@type":"BlogPosting","headline":"Como preparar as crianças para o ensaio de família sem estresse","url":"https://raquelcravofotografia.com.br/blog/como-preparar-criancas-ensaio-de-familia","datePublished":"2026-12-12"},{"@type":"BlogPosting","headline":"Ideias para um ensaio de casal com a história de vocês","url":"https://raquelcravofotografia.com.br/blog/ideias-para-ensaio-de-casal","datePublished":"2026-12-12"},{"@type":"BlogPosting","headline":"Ensaio feminino: faz quanto tempo que você não se vê?","url":"https://raquelcravofotografia.com.br/blog/ensaio-feminino-para-se-reencontrar","datePublished":"2026-12-12"},{"@type":"BlogPosting","headline":"Ideias de ensaio de aniversário para comemorar do seu jeito","url":"https://raquelcravofotografia.com.br/blog/ideias-de-ensaio-de-aniversario","datePublished":"2026-12-12"},{"@type":"BlogPosting","headline":"Fotos de formanda: quando fazer e como aproveitar cada clique","url":"https://raquelcravofotografia.com.br/blog/fotos-de-formanda-quando-fazer","datePublished":"2026-12-12"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://raquelcravofotografia.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://raquelcravofotografia.com.br/blog"}]}</script></head>
 
